@@ -1,0 +1,565 @@
+/* Navbar.css */
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Navbar container */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar.scrolled {
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* Logo styles */
+.nav-logo {
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+  transform: scale(1.05);
+}
+
+.logo-text {
+  background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar.scrolled .logo-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-light {
+  font-weight: 300;
+}
+
+/* Desktop Navigation links */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  margin: 0 2rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled .nav-link {
+  color: #4a5568;
+}
+
+.nav-link:hover {
+  color: white;
+}
+
+.navbar.scrolled .nav-link:hover {
+  color: #667eea;
+}
+
+.nav-link.active {
+  color: white;
+}
+
+.navbar.scrolled .nav-link.active {
+  color: #667eea;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  animation: slideIn 0.3s ease;
+}
+
+.navbar.scrolled .nav-link.active::after {
+  background: #667eea;
+}
+
+/* Search bar styles */
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 300px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.6rem 1rem 0.6rem 2.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.navbar.scrolled .search-input {
+  background: rgba(102, 126, 234, 0.1);
+  border-color: rgba(102, 126, 234, 0.2);
+  color: #4a5568;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.navbar.scrolled .search-input::placeholder {
+  color: #a0aec0;
+}
+
+.search-input:focus {
+  border-color: white;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.navbar.scrolled .search-input:focus {
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 15px rgba(102, 126, 234, 0.2);
+}
+
+.search-btn {
+  position: absolute;
+  left: 0.75rem;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.navbar.scrolled .search-btn {
+  color: #a0aec0;
+}
+
+.search-btn:hover {
+  color: white;
+}
+
+.navbar.scrolled .search-btn:hover {
+  color: #667eea;
+}
+
+/* Auth section styles */
+.auth-section {
+  display: flex;
+  align-items: center;
+  margin-left: 2rem;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.login-btn, .register-btn, .profile-btn, .logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.login-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.navbar.scrolled .login-btn {
+  background: rgba(102, 126, 234, 0.1);
+  color: #4a5568;
+}
+
+.register-btn {
+  background: white;
+  color: #667eea;
+}
+
+.navbar.scrolled .register-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.login-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.register-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+}
+
+.navbar.scrolled .register-btn:hover {
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* User menu styles */
+.user-menu {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.profile-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  text-decoration: none;
+}
+
+.navbar.scrolled .profile-btn {
+  background: rgba(102, 126, 234, 0.1);
+  color: #4a5568;
+}
+
+.logout-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.navbar.scrolled .logout-btn {
+  background: transparent;
+  color: #e53e3e;
+  border-color: #e53e3e;
+}
+
+.profile-btn:hover, .logout-btn:hover {
+  transform: translateY(-2px);
+}
+
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: white;
+}
+
+.navbar.scrolled .logout-btn:hover {
+  background: #e53e3e;
+  color: white;
+  border-color: #e53e3e;
+}
+
+/* Mobile menu button */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.navbar.scrolled .mobile-menu-btn {
+  color: #4a5568;
+}
+
+.mobile-menu-btn.open {
+  transform: rotate(90deg);
+}
+
+/* Mobile menu styles */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.mobile-menu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile-menu-content a,
+.mobile-menu-content button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  text-decoration: none;
+  color: #4a5568;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.mobile-menu-content a:hover,
+.mobile-menu-content button:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transform: translateX(10px);
+}
+
+.mobile-menu-content a svg,
+.mobile-menu-content button svg {
+  font-size: 1.2rem;
+}
+
+/* Mobile search form */
+.mobile-search-form {
+  position: relative;
+  margin: 1rem 0;
+}
+
+.mobile-search-input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.mobile-search-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.mobile-search-btn {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #a0aec0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.mobile-search-btn:hover {
+  color: #667eea;
+}
+
+.mobile-menu-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+  margin: 1rem 0;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .nav-container {
+    padding: 1rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+    margin: 0 1rem;
+  }
+
+  .search-wrapper {
+    flex: 0 1 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links,
+  .search-wrapper,
+  .auth-section {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .nav-container {
+    padding: 0.8rem 1rem;
+  }
+
+  .navbar.scrolled {
+    background: white;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-logo {
+    font-size: 1.2rem;
+  }
+
+  .mobile-menu {
+    top: 60px;
+    padding: 1.5rem;
+  }
+
+  .mobile-menu-content a,
+  .mobile-menu-content button {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  .navbar.scrolled {
+    background: #1a202c;
+  }
+
+  .navbar.scrolled .nav-link {
+    color: #e2e8f0;
+  }
+
+  .navbar.scrolled .nav-link.active {
+    color: #667eea;
+  }
+
+  .navbar.scrolled .search-input {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .navbar.scrolled .search-input::placeholder {
+    color: #a0aec0;
+  }
+
+  .mobile-menu {
+    background: #1a202c;
+  }
+
+  .mobile-menu-content a,
+  .mobile-menu-content button {
+    color: #e2e8f0;
+  }
+
+  .mobile-menu-content a:hover,
+  .mobile-menu-content button:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+
+  .mobile-search-input {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: white;
+  }
+
+  .mobile-search-input::placeholder {
+    color: #a0aec0;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .nav-logo,
+  .nav-link,
+  .search-input,
+  .login-btn,
+  .register-btn,
+  .mobile-menu,
+  .mobile-menu-btn {
+    transition: none;
+  }
+}
+
+/* Focus styles for keyboard navigation */
+.nav-link:focus-visible,
+.login-btn:focus-visible,
+.register-btn:focus-visible,
+.profile-btn:focus-visible,
+.logout-btn:focus-visible,
+.search-input:focus-visible,
+.mobile-menu-btn:focus-visible,
+.mobile-menu-content a:focus-visible,
+.mobile-menu-content button:focus-visible {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
+}
